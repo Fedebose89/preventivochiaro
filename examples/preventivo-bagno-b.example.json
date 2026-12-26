@@ -1,0 +1,97 @@
+{
+  "demo": true,
+  "note": "Invented demo data. Company, prices and clauses are fictional and labelled demo.",
+  "job": {
+    "type": "bathroom_renovation",
+    "surface_m2": 6,
+    "region": "IT-Lombardia (demo)",
+    "currency": "EUR"
+  },
+  "company_as_written": "Ristrutturazioni Demo Due (azienda inventata)",
+  "quote_date": "2026-12-12",
+  "validity_date": null,
+  "vat": {
+    "mode": "included",
+    "rate_percent": 10
+  },
+  "lines": [
+    {
+      "description": "Demolizione bagno completo",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 500,
+      "total": 500,
+      "category": "demolition",
+      "brand_model": null,
+      "raw_text": "Demolizione bagno completo",
+      "confidence": "high"
+    },
+    {
+      "description": "Impianto idraulico completo",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 1600,
+      "total": 1600,
+      "category": "plumbing",
+      "brand_model": null,
+      "raw_text": "Impianto idraulico completo",
+      "confidence": "high"
+    },
+    {
+      "description": "Piastrelle fornitura e posa",
+      "quantity": 22,
+      "unit": "m2",
+      "unit_price": 95,
+      "total": 2090,
+      "category": "tiling",
+      "brand_model": null,
+      "raw_text": "Piastrelle fornitura e posa €/mq 95",
+      "confidence": "high"
+    },
+    {
+      "description": "Sanitari e rubinetteria",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 1900,
+      "total": 1900,
+      "category": "fixtures",
+      "brand_model": null,
+      "raw_text": "Sanitari e rubinetteria di buona marca",
+      "confidence": "high"
+    },
+    {
+      "description": "Box doccia",
+      "quantity": 1,
+      "unit": "pz",
+      "unit_price": 780,
+      "total": 780,
+      "category": "fixtures",
+      "brand_model": null,
+      "raw_text": "Box doccia",
+      "confidence": "high"
+    },
+    {
+      "description": "Lavori vari e finiture",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 600,
+      "total": 600,
+      "category": "other",
+      "brand_model": null,
+      "raw_text": "Lavori vari e finiture da definire in corso d'opera",
+      "confidence": "high"
+    }
+  ],
+  "terms": {
+    "payment_schedule": "50% alla firma, 50% a fine lavori",
+    "timeline": "Da concordare",
+    "warranty": "Garanzia di legge",
+    "exclusions": [
+      "Smaltimento macerie",
+      "Impianto elettrico",
+      "Tinteggiatura"
+    ],
+    "variations_clause": null
+  },
+  "stated_total_incl_vat": 7470
+}

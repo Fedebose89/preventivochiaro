@@ -1,0 +1,32 @@
+name: Feature request
+description: Propose an improvement to the comparison flow or the generated documents
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or unclear today when comparing quotes?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How should it work? Which step or document does it change?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Quote upload / extraction
+        - Line-by-line comparison
+        - Risks and clauses
+        - Generated documents
+        - BYOK engines
+        - Price sources
+        - Documentation / translations
+        - Other

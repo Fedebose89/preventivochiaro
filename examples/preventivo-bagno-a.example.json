@@ -1,0 +1,140 @@
+{
+  "demo": true,
+  "note": "Invented demo data. Company, prices and clauses are fictional and labelled demo.",
+  "job": {
+    "type": "bathroom_renovation",
+    "surface_m2": 6,
+    "region": "IT-Lombardia (demo)",
+    "currency": "EUR"
+  },
+  "company_as_written": "Idraulica Demo Uno S.r.l. (azienda inventata)",
+  "quote_date": "2026-12-10",
+  "validity_date": "2027-01-31",
+  "vat": {
+    "mode": "excluded",
+    "rate_percent": 10
+  },
+  "lines": [
+    {
+      "description": "Demolizione rivestimenti e sanitari esistenti",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 650,
+      "total": 650,
+      "category": "demolition",
+      "brand_model": null,
+      "raw_text": "Demolizione rivestimenti e sanitari esistenti",
+      "confidence": "high"
+    },
+    {
+      "description": "Smaltimento macerie in discarica autorizzata",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 380,
+      "total": 380,
+      "category": "disposal",
+      "brand_model": null,
+      "raw_text": "Smaltimento macerie in discarica autorizzata",
+      "confidence": "high"
+    },
+    {
+      "description": "Rifacimento scarichi e adduzioni idrauliche",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 1450,
+      "total": 1450,
+      "category": "plumbing",
+      "brand_model": null,
+      "raw_text": "Rifacimento scarichi e adduzioni idrauliche",
+      "confidence": "high"
+    },
+    {
+      "description": "Impianto elettrico bagno: punti luce, prese, specchio",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 720,
+      "total": 720,
+      "category": "electrical",
+      "brand_model": null,
+      "raw_text": "Impianto elettrico bagno: punti luce, prese, specchio",
+      "confidence": "high"
+    },
+    {
+      "description": "Impermeabilizzazione zona doccia",
+      "quantity": 4,
+      "unit": "m2",
+      "unit_price": 45,
+      "total": 180,
+      "category": "tiling",
+      "brand_model": null,
+      "raw_text": "Impermeabilizzazione zona doccia",
+      "confidence": "high"
+    },
+    {
+      "description": "Posa piastrelle pavimento e rivestimento",
+      "quantity": 22,
+      "unit": "m2",
+      "unit_price": 58,
+      "total": 1276,
+      "category": "tiling",
+      "brand_model": null,
+      "raw_text": "Posa piastrelle pavimento e rivestimento",
+      "confidence": "high"
+    },
+    {
+      "description": "Fornitura piastrelle gres 60x60",
+      "quantity": 22,
+      "unit": "m2",
+      "unit_price": 42,
+      "total": 924,
+      "category": "tiling",
+      "brand_model": "Gres DemoLine 60x60",
+      "raw_text": "Fornitura piastrelle gres 60x60",
+      "confidence": "high"
+    },
+    {
+      "description": "Fornitura e posa sanitari sospesi con cassetta incasso",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 1680,
+      "total": 1680,
+      "category": "fixtures",
+      "brand_model": "DemoSanit Serie A",
+      "raw_text": "Fornitura e posa sanitari sospesi con cassetta incasso",
+      "confidence": "high"
+    },
+    {
+      "description": "Fornitura e posa box doccia 90x90 vetro 8mm",
+      "quantity": 1,
+      "unit": "pz",
+      "unit_price": 940,
+      "total": 940,
+      "category": "fixtures",
+      "brand_model": "DemoGlass 8mm",
+      "raw_text": "Fornitura e posa box doccia 90x90 vetro 8mm",
+      "confidence": "high"
+    },
+    {
+      "description": "Tinteggiatura soffitto e pareti libere",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 420,
+      "total": 420,
+      "category": "painting",
+      "brand_model": null,
+      "raw_text": "Tinteggiatura soffitto e pareti libere",
+      "confidence": "high"
+    }
+  ],
+  "terms": {
+    "payment_schedule": "30% acconto, 40% a metà lavori, 30% a fine lavori collaudati",
+    "timeline": "Inizio entro 30 giorni, durata stimata 15 giorni lavorativi",
+    "warranty": "24 mesi su manodopera, garanzia produttore su materiali",
+    "exclusions": [
+      "Permessi comunali",
+      "Opere murarie strutturali"
+    ],
+    "variations_clause": "Varianti solo con approvazione scritta e preventivo separato"
+  },
+  "stated_total_excl_vat": 8620
+}

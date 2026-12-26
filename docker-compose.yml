@@ -1,0 +1,9 @@
+# Serves the clickable mockup (static demo data) at http://localhost:8080
+# This is NOT the real app yet: no real quote parsing, no keys.
+services:
+  mockup:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./mockup:/usr/share/nginx/html:ro

@@ -1,0 +1,24 @@
+name: Bug report
+description: Something in the mockup, docs or checks does not work as described
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      description: Page, file or step of the flow (engine, upload, comparison, documents).
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Browser, device, demo mode or BYOK engine used. Never paste a real API key or a real quote with personal data.

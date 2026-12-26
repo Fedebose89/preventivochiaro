@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use PreventivoChiaro in research or teaching, please cite it as below."
+title: "PreventivoChiaro"
+abstract: "Open source, free, BYOK mini web app that compares trades and construction quotes line by line and generates a comparison, questions for the contractor and a negotiation plan."
+type: software
+authors:
+  - family-names: "Bosetti"
+    given-names: "Federico"
+license: MIT
+repository-code: "https://github.com/Fedebose89/preventivochiaro"
+keywords:
+  - quote-comparison
+  - construction
+  - renovation
+  - byok
+  - openrouter
+  - open-source

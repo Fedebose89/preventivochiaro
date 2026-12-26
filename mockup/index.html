@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>PreventivoChiaro — Confronta i preventivi, voce per voce</title>
+<style>
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --surface2:#f6f8fa; --ink:#14212e; --muted:#5a6b7a;
+  --line:#d8e0e7; --navy:#12314a; --navy2:#0c2336; --amber:#e8a020; --amber-ink:#7a5200;
+  --teal:#0e7c6b; --teal-bg:#e2f2ee; --red:#b3372c; --red-bg:#fbe9e6; --warn-bg:#fdf3dc;
+  --radius:14px; --shadow:0 1px 2px rgba(18,49,74,.06),0 8px 24px -12px rgba(18,49,74,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d141b;--surface:#16212c;--surface2:#1b2936;--ink:#e8eff5;--muted:#9db0c0;
+  --line:#2b3d4e;--navy:#dcebf7;--navy2:#0a1826;--amber:#f0b23e;--amber-ink:#f5c86b;
+  --teal:#3ec9ae;--teal-bg:#12332c;--red:#ff9a8a;--red-bg:#3a1f1b;--warn-bg:#38300f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* ---------- header / hero ---------- */
+.topbar{background:var(--navy2);color:#eaf2f9}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+.logo svg{flex:none}
+.topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.topbar nav a{color:#c7d8e6;text-decoration:none;font-size:.9rem;padding:8px 10px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center}
+.topbar nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.badge-demo{background:var(--amber);color:#231800;font-weight:700;font-size:.72rem;
+  padding:3px 9px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+.hero{background:linear-gradient(160deg,var(--navy2) 0%,#17456a 78%);color:#eaf2f9}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(160deg,#0a1826,#12314a 78%)}}
+.hero .wrap{padding-top:44px;padding-bottom:40px;display:grid;gap:28px}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.25fr .75fr;align-items:center}}
+.hero h1{font-size:clamp(1.9rem,5.2vw,3.1rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 14px;font-weight:850}
+.hero h1 .hl{color:var(--amber)}
+.hero p.lead{margin:0 0 22px;color:#c7d8e6;font-size:1.05rem;max-width:34rem}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:10px;
+  padding:11px 18px;font-weight:700;font-size:.95rem;min-height:44px;text-decoration:none;transition:background .15s,border-color .15s}
+.btn-amber{background:var(--amber);color:#231800}
+.btn-amber:hover{background:#f4b23c}
+.btn-ghost{background:transparent;color:#eaf2f9;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:#fff}
+.btn-navy{background:var(--navy);color:var(--bg)}
+@media (prefers-color-scheme:dark){.btn-navy{background:#dcebf7;color:#0c2336}}
+.btn-line{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--muted)}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:18px}
+.hero-card h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;color:#9fc0da;margin:0 0 12px}
+.hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.93rem}
+.hero-card li{display:flex;gap:9px;align-items:flex-start}
+.hero-card svg{flex:none;margin-top:3px}
+
+/* ---------- stepper ---------- */
+main .wrap{padding-top:26px;padding-bottom:10px}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.stepper button{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;min-height:56px;display:flex;gap:9px;align-items:flex-start}
+.stepper button:hover{border-color:var(--muted)}
+.stepper .num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--surface2);
+  border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:800;color:var(--muted)}
+.stepper .lbl{font-size:.82rem;font-weight:700;line-height:1.25}
+.stepper .sub{display:block;font-size:.72rem;font-weight:500;color:var(--muted)}
+.stepper button[aria-current="step"]{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
+.stepper button[aria-current="step"] .num{background:var(--amber);border-color:var(--amber);color:#231800}
+.stepper button.done .num{background:var(--teal);border-color:var(--teal);color:#fff}
+@media(max-width:700px){
+  .stepper{grid-template-columns:repeat(5,1fr);gap:4px}
+  .stepper button{padding:8px 6px;justify-content:center}
+  .stepper .lbl,.stepper .sub{display:none}
+  .stepper button[aria-current="step"] .lbl{display:block;font-size:.72rem}
+}
+.progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:20px}
+.progress i{display:block;height:100%;background:var(--amber);border-radius:99px;transition:width .35s ease}
+
+.panel{display:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);padding:clamp(18px,3.5vw,32px)}
+.panel.active{display:block}
+.panel h2{margin:0 0 6px;font-size:clamp(1.3rem,3vw,1.7rem);letter-spacing:-.02em}
+.panel .intro{color:var(--muted);margin:0 0 22px;max-width:44rem}
+.panel-nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.note{display:flex;gap:10px;border-radius:12px;padding:13px 15px;font-size:.9rem;margin:16px 0}
+.note svg{flex:none;margin-top:2px}
+.note-warn{background:var(--warn-bg);color:var(--ink)}
+.note-teal{background:var(--teal-bg)}
+.note p{margin:0}
+
+/* step 1 engines */
+.engines{display:grid;gap:12px}
+@media(min-width:760px){.engines{grid-template-columns:1fr 1fr}}
+.engine{position:relative;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;background:var(--surface);display:block}
+.engine:hover{border-color:var(--muted)}
+.engine input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.engine:has(input:checked){border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber);background:var(--surface2)}
+.engine:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:2px}
+.engine h3{margin:0 0 4px;font-size:1rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.engine p{margin:0;color:var(--muted);font-size:.9rem}
+.tag{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.tag-rec{background:var(--teal-bg);color:var(--teal)}
+.tag-free{background:var(--warn-bg);color:var(--amber-ink)}
+.engine .check{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;
+  border:1.5px solid var(--line);display:grid;place-items:center;color:transparent}
+.engine:has(input:checked) .check{background:var(--amber);border-color:var(--amber);color:#231800}
+
+/* step 2 quotes */
+.form-grid{display:grid;gap:14px;margin-bottom:22px}
+@media(min-width:760px){.form-grid{grid-template-columns:1fr 1fr 1fr}}
+.field label{display:block;font-weight:700;font-size:.85rem;margin-bottom:6px}
+.field select,.field input[type="text"]{width:100%;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--surface);min-height:44px}
+.field input[type="range"]{width:100%;min-height:36px;accent-color:var(--amber)}
+.field .hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted);margin-bottom:18px}
+.drop strong{color:var(--ink)}
+.drop button{margin-top:10px}
+.quotes{display:grid;gap:14px}
+@media(min-width:860px){.quotes{grid-template-columns:repeat(3,1fr)}}
+.quote{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:var(--surface2)}
+.quote .who{font-weight:800;letter-spacing:-.01em}
+.quote .meta{font-size:.82rem;color:var(--muted);margin-bottom:12px}
+.quote .total{font-size:1.55rem;font-weight:850;letter-spacing:-.02em}
+.quote .total small{font-size:.8rem;font-weight:600;color:var(--muted)}
+.quote ul{margin:12px 0 0;padding:0;list-style:none;font-size:.87rem;display:grid;gap:6px}
+.quote li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:6px}
+.quote li .miss{color:var(--red);font-weight:700}
+
+/* step 3 comparison */
+.verdict{border:1.5px solid var(--amber);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px;background:var(--surface2)}
+.verdict h3{margin:0 0 6px;font-size:1.05rem}
+.verdict p{margin:0;color:var(--muted);font-size:.93rem}
+.verdict p strong{color:var(--ink)}
+.scores{display:grid;gap:12px;margin-bottom:24px}
+@media(min-width:760px){.scores{grid-template-columns:repeat(3,1fr)}}
+.score{border:1px solid var(--line);border-radius:var(--radius);padding:15px}
+.score .who{font-weight:800;font-size:.92rem}
+.score .big{font-size:2rem;font-weight:850;letter-spacing:-.03em;line-height:1.1}
+.score .big small{font-size:.85rem;color:var(--muted);font-weight:600}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 10px}
+.bar i{display:block;height:100%;border-radius:99px}
+.bar .good{background:var(--teal)} .bar .mid{background:var(--amber)} .bar .bad{background:var(--red)}
+.score p{margin:0;font-size:.85rem;color:var(--muted)}
+.cmp-head,.cmp-row{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px;align-items:center}
+.cmp-head{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  padding:0 12px 8px;border-bottom:2px solid var(--line)}
+.cmp-head .r,.cmp-row .r{text-align:right}
+.cmp-row{padding:11px 12px;border-bottom:1px solid var(--line);font-size:.93rem}
+.cmp-row .voce{font-weight:650}
+.cmp-row .voce small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+.cmp-row .val{text-align:right}
+.cmp-row .val .flag{display:block;font-size:.72rem;font-weight:700;margin-top:2px}
+.flag-miss{color:var(--red)} .flag-high{color:var(--amber-ink)} .flag-ok{color:var(--teal)}
+.cmp-row.total-row{background:var(--surface2);font-weight:850;border-bottom:none;border-radius:0 0 10px 10px}
+.cmp-row.adj-row{color:var(--muted);font-size:.88rem;border-bottom:none}
+@media(max-width:700px){
+  .cmp-head{display:none}
+  .cmp-row{grid-template-columns:1fr;gap:6px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:13px 14px}
+  .cmp-row .val{display:flex;justify-content:space-between;align-items:baseline;text-align:right;border-top:1px solid var(--line);padding-top:7px}
+  .cmp-row .val::before{content:attr(data-who);font-size:.8rem;font-weight:700;color:var(--muted);text-align:left}
+  .cmp-row .val .flag{display:inline;margin-left:8px}
+}
+
+/* step 4 risks */
+.risks{display:grid;gap:12px;margin-bottom:26px}
+@media(min-width:860px){.risks{grid-template-columns:repeat(3,1fr)}}
+.risk{border:1px solid var(--line);border-radius:var(--radius);padding:15px}
+.risk h3{margin:0 0 10px;font-size:.95rem}
+.risk ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:.88rem}
+.risk li{display:flex;gap:8px;align-items:flex-start}
+.risk svg{flex:none;margin-top:2px}
+.sev{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 7px;border-radius:999px;flex:none;margin-top:2px}
+.sev-hi{background:var(--red-bg);color:var(--red)} .sev-md{background:var(--warn-bg);color:var(--amber-ink)} .sev-lo{background:var(--teal-bg);color:var(--teal)}
+.q-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.q-head h3{margin:0;font-size:1.1rem}
+.q-count{color:var(--muted);font-size:.88rem}
+.questions{display:grid;gap:9px}
+.question{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;
+  padding:13px 15px;cursor:pointer;background:var(--surface)}
+.question:hover{border-color:var(--muted)}
+.question input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--teal)}
+.question:has(input:checked){border-color:var(--teal);background:var(--teal-bg)}
+.question .q{font-weight:650;font-size:.94rem}
+.question .why{display:block;font-weight:500;color:var(--muted);font-size:.84rem;margin-top:2px}
+.question .to{margin-left:auto;flex:none;font-size:.72rem;font-weight:800;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+
+/* step 5 docs */
+.docs{display:grid;gap:14px}
+@media(min-width:860px){.docs{grid-template-columns:repeat(3,1fr)}}
+.doc{border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;background:var(--surface2)}
+.doc .k{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--amber-ink)}
+.doc h3{margin:6px 0 6px;font-size:1.05rem;letter-spacing:-.01em}
+.doc p{margin:0 0 14px;color:var(--muted);font-size:.89rem;flex:1}
+.doc .row{display:flex;gap:8px;flex-wrap:wrap}
+.doc .btn{padding:9px 14px;font-size:.88rem;min-height:40px}
+.preview{display:none;margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--navy2);color:#d7e6f2;padding:18px;overflow-x:auto}
+.preview.open{display:block}
+.preview pre{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.msg-box{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:20px;background:var(--surface2)}
+.msg-box h3{margin:0 0 8px;font-size:1rem}
+.msg-box blockquote{margin:0 0 12px;color:var(--muted);font-size:.93rem;border-left:3px solid var(--amber);padding-left:14px}
+
+/* open source */
+.section{margin-top:34px}
+.section h2{font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.02em;margin:0 0 8px}
+.section .sub{color:var(--muted);margin:0 0 20px;max-width:44rem}
+.os-grid{display:grid;gap:14px}
+@media(min-width:860px){.os-grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h3{margin:0 0 10px;font-size:1.02rem}
+.card p,.card li{font-size:.92rem;color:var(--muted)}
+.card p{margin:0 0 10px}.card p strong{color:var(--ink)}
+.card ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.roadmap{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.roadmap li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.roadmap li:last-child{border-bottom:none}
+.roadmap .st{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  border:1.5px solid var(--line);font-size:.75rem;font-weight:800;color:var(--muted);margin-top:1px}
+.roadmap .st.now{background:var(--amber);border-color:var(--amber);color:#231800}
+.roadmap b{display:block;font-size:.95rem}
+.roadmap span{color:var(--muted);font-size:.88rem}
+footer{margin-top:44px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer .wrap{padding-top:22px;padding-bottom:34px;display:grid;gap:8px}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--navy2);color:#eaf2f9;padding:12px 20px;border-radius:12px;font-weight:650;font-size:.92rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:calc(100vw - 32px);text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="logo">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="6" fill="#e8a020"/><path d="M7 9h12M7 13h8M7 17h5" stroke="#231800" stroke-width="2.2" stroke-linecap="round"/><path d="m16.5 16.5 2 2 3.5-4" stroke="#231800" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      PreventivoChiaro
+      <span class="badge-demo">Mockup demo</span>
+    </div>
+    <nav aria-label="Sezioni">
+      <a href="#flusso">Prova il flusso</a>
+      <a href="#opensource">Open source</a>
+      <a href="#stato">Stato del progetto</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Tre preventivi.<br>Una decisione <span class="hl">chiara</span>.</h1>
+      <p class="lead">Carichi i preventivi degli artigiani, colleghi il tuo motore AI e li confronti voce per voce: cosa manca, cosa costa troppo, quali clausole sono ambigue e quali domande fare prima di firmare.</p>
+      <div class="hero-cta">
+        <a class="btn btn-amber" href="#flusso" data-goto="1">Prova con i dati demo</a>
+        <a class="btn btn-ghost" href="#opensource">Come funziona l'open source</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h2>Perché BYOK</h2>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 4.5 6 12 2.5 8.5" stroke="#f0b23e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Gratuito per tutti:</strong> chi ospita il portale non paga i token di nessuno.</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 4.5 6 12 2.5 8.5" stroke="#f0b23e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>La chiave è tua:</strong> resta nel tuo browser, non passa da server del progetto.</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 4.5 6 12 2.5 8.5" stroke="#f0b23e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Documenti tuoi:</strong> i preventivi contengono prezzi e indirizzi, restano sul tuo dispositivo.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<main id="flusso">
+  <div class="wrap">
+    <ol class="stepper" aria-label="Passi del flusso">
+      <li><button type="button" data-step="1" aria-current="step"><span class="num">1</span><span class="lbl">Motore AI<span class="sub">Collega il tuo</span></span></button></li>
+      <li><button type="button" data-step="2"><span class="num">2</span><span class="lbl">Preventivi<span class="sub">Carica e descrivi</span></span></button></li>
+      <li><button type="button" data-step="3"><span class="num">3</span><span class="lbl">Confronto<span class="sub">Voce per voce</span></span></button></li>
+      <li><button type="button" data-step="4"><span class="num">4</span><span class="lbl">Rischi<span class="sub">Domande pronte</span></span></button></li>
+      <li><button type="button" data-step="5"><span class="num">5</span><span class="lbl">Documenti<span class="sub">Scarica e tratta</span></span></button></li>
+    </ol>
+    <div class="progress" aria-hidden="true"><i id="progressBar" style="width:20%"></i></div>
+
+    <!-- STEP 1 -->
+    <section class="panel active" data-panel="1" aria-labelledby="h-step1">
+      <h2 id="h-step1">1. Collega il tuo motore AI</h2>
+      <p class="intro">PreventivoChiaro è gratuito e open source proprio perché non ha un server che paga l'AI per te: colleghi il tuo motore, con la tua chiave o un modello locale. In questo mockup non viene chiesta, salvata né inviata nessuna chiave vera.</p>
+      <div class="engines" role="radiogroup" aria-label="Scelta del motore AI">
+        <label class="engine">
+          <input type="radio" name="engine" value="OpenRouter" checked>
+          <span class="check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 4.5 6 12 2.5 8.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>OpenRouter <span class="tag tag-rec">Consigliato</span></h3>
+          <p>Una sola chiave, decine di modelli tra cui scegliere. Paghi a consumo, in genere pochi centesimi per confronto.</p>
+        </label>
+        <label class="engine">
+          <input type="radio" name="engine" value="Endpoint OpenAI-compatible">
+          <span class="check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 4.5 6 12 2.5 8.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Endpoint OpenAI-compatible</h3>
+          <p>Hai già una chiave OpenAI, Anthropic via gateway o un altro fornitore? Incolli endpoint e chiave, il resto lo fa il portale.</p>
+        </label>
+        <label class="engine">
+          <input type="radio" name="engine" value="Modello locale (Ollama / LM Studio)">
+          <span class="check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 4.5 6 12 2.5 8.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Modello locale <span class="tag tag-free">Costo zero</span></h3>
+          <p>Ollama o LM Studio sul tuo computer: i preventivi non lasciano mai il dispositivo. Qualità dipende dal modello.</p>
+        </label>
+        <label class="engine">
+          <input type="radio" name="engine" value="Modalità demo senza chiave">
+          <span class="check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 4.5 6 12 2.5 8.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Modalità demo <span class="tag tag-free">Senza chiave</span></h3>
+          <p>Esplori il flusso con i preventivi inventati di questo mockup. Nessuna analisi reale, nessun costo.</p>
+        </label>
+      </div>
+      <div class="note note-warn">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 18 17H2L10 2Z" stroke="var(--amber-ink)" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8v4" stroke="var(--amber-ink)" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1" fill="var(--amber-ink)"/></svg>
+        <p><strong>Prima di collegare una chiave vera:</strong> i costi dei token sono a carico tuo. Imposta un tetto di spesa basso sul fornitore (per esempio CHF 5 al mese): un confronto costa in genere pochi centesimi, il tetto ti protegge dagli imprevisti.</p>
+      </div>
+      <div class="note note-teal">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 4 4.5V10c0 3.8 2.5 6.6 6 8 3.5-1.4 6-4.2 6-8V4.5L10 2Z" stroke="var(--teal)" stroke-width="1.8" stroke-linejoin="round"/><path d="m7.2 10 2 2 3.6-4" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p>La chiave resta nel tuo browser e le chiamate partono dal tuo dispositivo verso il fornitore che hai scelto. Chi ospita PreventivoChiaro non la vede e non paga i tuoi token.</p>
+      </div>
+      <div class="panel-nav">
+        <span></span>
+        <button type="button" class="btn btn-navy" data-next="2">Continua: carica i preventivi →</button>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="panel" data-panel="2" aria-labelledby="h-step2">
+      <h2 id="h-step2">2. Carica i preventivi</h2>
+      <p class="intro">Descrivi il lavoro e carica da 2 a 5 preventivi in PDF o foto. Qui sotto trovi tre preventivi demo già precaricati per una ristrutturazione bagno: <strong>aziende, voci e prezzi sono inventati</strong> per mostrare il flusso.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="workType">Tipo di lavoro</label>
+          <select id="workType">
+            <option selected>Ristrutturazione bagno</option>
+            <option>Rifacimento tetto</option>
+            <option>Sostituzione caldaia / pompa di calore</option>
+            <option>Serramenti e infissi</option>
+            <option>Cucina su misura</option>
+            <option>Impianto fotovoltaico</option>
+            <option>Altro lavoro edile</option>
+          </select>
+          <div class="hint">Nella demo i dati restano quelli del bagno.</div>
+        </div>
+        <div class="field">
+          <label for="place">Località</label>
+          <input type="text" id="place" value="Lugano (demo)" autocomplete="off">
+          <div class="hint">Serve a stimare i prezzi di riferimento locali.</div>
+        </div>
+        <div class="field">
+          <label for="budget">Budget indicativo: <span class="mono" id="budgetOut">CHF 30'000</span></label>
+          <input type="range" id="budget" min="5000" max="80000" step="1000" value="30000">
+          <div class="hint">Il confronto segnala chi sfora e di quanto.</div>
+        </div>
+      </div>
+      <div class="drop">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="margin:0 auto 6px;display:block"><path d="M12 16V4m0 0 4 4m-4-4L8 8" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <strong>Trascina qui i preventivi</strong> (PDF, foto o scansioni)<br>
+        <span style="font-size:.87rem">Nel mockup il caricamento è simulato: nessun file viene letto o inviato.</span><br>
+        <button type="button" class="btn btn-line" id="fakeUpload">Simula caricamento</button>
+      </div>
+      <div class="quotes" id="quoteCards"></div>
+      <div class="panel-nav">
+        <button type="button" class="btn btn-line" data-next="1">← Motore AI</button>
+        <button type="button" class="btn btn-navy" data-next="3">Confronta voce per voce →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="panel" data-panel="3" aria-labelledby="h-step3">
+      <h2 id="h-step3">3. Confronto voce per voce</h2>
+      <p class="intro">Le voci vengono allineate tra i preventivi, i totali ricalcolati e le differenze spiegate. I prezzi di riferimento sono <strong>stime</strong> basate sul confronto tra i preventivi stessi, non listini ufficiali.</p>
+      <div class="verdict">
+        <h3>Il verdetto in una riga</h3>
+        <p>Il preventivo più basso, <strong>RistrutturaPro (CHF 21'512)</strong>, è basso perché mancano tre voci essenziali: aggiungendole a prezzi mediani sale a circa <strong>CHF 25'166</strong>. <strong>EdilCasa (CHF 27'706)</strong> è il più equilibrato e completo nel budget. <strong>Bagno&amp;Co (CHF 35'078)</strong> è il più dettagliato, ma paghi un premio del 27% soprattutto su piastrelle e sanitari.</p>
+      </div>
+      <div class="scores" id="scoreCards"></div>
+      <div id="cmpTable" role="table" aria-label="Confronto delle voci tra i tre preventivi demo"></div>
+      <div class="note note-warn">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 18 17H2L10 2Z" stroke="var(--amber-ink)" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8v4" stroke="var(--amber-ink)" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1" fill="var(--amber-ink)"/></svg>
+        <p><strong>Attenzione al totale “aggiustato”:</strong> per RistrutturaPro abbiamo aggiunto elettrico, impermeabilizzazione e smaltimento ai prezzi mediani degli altri due. È una stima per rendere i preventivi confrontabili, non un prezzo garantito: va confermata dall'impresa per iscritto.</p>
+      </div>
+      <div class="panel-nav">
+        <button type="button" class="btn btn-line" data-next="2">← Preventivi</button>
+        <button type="button" class="btn btn-navy" data-next="4">Vedi rischi e domande →</button>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="panel" data-panel="4" aria-labelledby="h-step4">
+      <h2 id="h-step4">4. Rischi, clausole e domande</h2>
+      <p class="intro">Il prezzo è solo metà della storia. Qui trovi le clausole ambigue o mancanti di ciascun preventivo demo, e le domande pronte da fare all'artigiano: seleziona quelle che vuoi nel documento scaricabile.</p>
+      <div class="risks" id="riskCards"></div>
+      <div class="q-head">
+        <h3>Domande da fare prima di firmare</h3>
+        <span class="q-count" id="qCount"></span>
+      </div>
+      <div class="questions" id="questionList"></div>
+      <div class="panel-nav">
+        <button type="button" class="btn btn-line" data-next="3">← Confronto</button>
+        <button type="button" class="btn btn-navy" data-next="5">Genera i documenti →</button>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="panel" data-panel="5" aria-labelledby="h-step5">
+      <h2 id="h-step5">5. Tre documenti, pronti da usare</h2>
+      <p class="intro">Generati nel tuo browser come file di testo (Markdown): li scarichi, li stampi o li incolli in una email. Nessun dato lascia il dispositivo.</p>
+      <div class="docs">
+        <article class="doc">
+          <span class="k">Documento 1</span>
+          <h3>Confronto preventivi</h3>
+          <p>Tabella voce per voce, totali ricalcolati e aggiustati, punteggi di chiarezza spiegati e verdetto finale.</p>
+          <div class="row">
+            <button type="button" class="btn btn-navy" data-download="confronto">Scarica .md</button>
+            <button type="button" class="btn btn-line" data-preview="confronto">Anteprima</button>
+          </div>
+        </article>
+        <article class="doc">
+          <span class="k">Documento 2</span>
+          <h3>Domande per l'artigiano</h3>
+          <p>Le domande che hai selezionato al passo 4, raggruppate per impresa e pronte da inviare o portare al sopralluogo.</p>
+          <div class="row">
+            <button type="button" class="btn btn-navy" data-download="domande">Scarica .md</button>
+            <button type="button" class="btn btn-line" data-preview="domande">Anteprima</button>
+          </div>
+        </article>
+        <article class="doc">
+          <span class="k">Documento 3</span>
+          <h3>Piano di negoziazione</h3>
+          <p>Le leve concrete per trattare: voci fuori scala da contestare, cosa chiedere in cambio e messaggi pronti da copiare.</p>
+          <div class="row">
+            <button type="button" class="btn btn-navy" data-download="negoziazione">Scarica .md</button>
+            <button type="button" class="btn btn-line" data-preview="negoziazione">Anteprima</button>
+          </div>
+        </article>
+      </div>
+      <div class="preview" id="docPreview" aria-live="polite"><pre id="docPreviewText"></pre></div>
+      <div class="msg-box">
+        <h3>Messaggio pronto: chiedere a RistrutturaPro le voci mancanti</h3>
+        <blockquote id="negMsg">Buongiorno, grazie per il preventivo. Prima di decidere avrei bisogno di tre integrazioni per iscritto: impianto elettrico completo, impermeabilizzazione della doccia e smaltimento delle macerie, con prezzo chiuso per ciascuna voce. Potete anche confermarmi tempi di inizio e fine lavori e le condizioni di pagamento a stato avanzamento? Con queste risposte posso confrontare le offerte a parità di contenuto. Grazie.</blockquote>
+        <button type="button" class="btn btn-line" id="copyMsg">Copia il messaggio</button>
+      </div>
+      <div class="panel-nav">
+        <button type="button" class="btn btn-line" data-next="4">← Rischi e domande</button>
+        <button type="button" class="btn btn-navy" data-next="1">Ricomincia il flusso</button>
+      </div>
+    </section>
+
+    <!-- OPEN SOURCE -->
+    <section class="section" id="opensource" aria-labelledby="h-os">
+      <h2 id="h-os">Open source, gratuito, tuo</h2>
+      <p class="sub">Come OpenSkillBridge, PreventivoChiaro nasce per essere scaricato, modificato e ospitato da chiunque. L'architettura BYOK è ciò che lo rende sostenibile: nessun costo di token per chi lo ospita, nessuna chiave da custodire.</p>
+      <div class="os-grid">
+        <article class="card">
+          <h3>Licenza e libertà</h3>
+          <p><strong>Licenza MIT:</strong> puoi usare, copiare, modificare e redistribuire il codice, anche in prodotti commerciali, mantenendo l'avviso di copyright.</p>
+          <ul>
+            <li>Codice e prompt di analisi aperti e leggibili</li>
+            <li>Ospitabile su qualsiasi hosting statico</li>
+            <li>Nessun account, nessun tracciamento, nessun server del progetto</li>
+            <li>Contributi benvenuti: nuovi tipi di lavoro, valute, lingue</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Architettura BYOK</h3>
+          <p>Il browser dell'utente parla direttamente con il motore AI scelto: OpenRouter, un endpoint OpenAI-compatible o un modello locale.</p>
+          <ul>
+            <li>La chiave resta nel browser dell'utente</li>
+            <li>I preventivi non passano da server del progetto</li>
+            <li>Chi ospita paga solo l'hosting statico: in genere zero</li>
+            <li>Modalità demo senza chiave per esplorare il flusso</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="stato" aria-labelledby="h-stato">
+      <h2 id="h-stato">Stato onesto e roadmap</h2>
+      <p class="sub">Questo è un mockup cliccabile con dati demo inventati: non legge ancora preventivi reali e i prezzi di riferimento sono stime da confronto, non listini ufficiali. Non è consulenza tecnica né legale: per lavori importanti, verifica sempre con un professionista.</p>
+      <div class="card">
+        <ol class="roadmap">
+          <li><span class="st now">1</span><div><b>Mockup cliccabile (sei qui)</b><span>Flusso completo con tre preventivi demo, confronto, rischi e documenti scaricabili.</span></div></li>
+          <li><span class="st">2</span><div><b>Lettura reale dei preventivi</b><span>Estrazione delle voci da PDF e foto con il motore AI collegato dall'utente, con controllo manuale delle voci riconosciute.</span></div></li>
+          <li><span class="st">3</span><div><b>Più tipi di lavoro</b><span>Tetto, caldaia e pompa di calore, serramenti, fotovoltaico: checklist di voci essenziali per ciascun lavoro.</span></div></li>
+          <li><span class="st">4</span><div><b>Prezzi di riferimento trasparenti</b><span>Intervalli di prezzo per località da fonti dichiarate, sempre etichettati come stime con data di aggiornamento.</span></div></li>
+          <li><span class="st">5</span><div><b>Repository pubblica e demo dal vivo</b><span>Codice, documentazione e prompt aperti su GitHub, demo ospitata gratuitamente, contributi della community.</span></div></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>PreventivoChiaro</strong> — progetto open source gratuito, licenza MIT, architettura BYOK.</div>
+    <div>Mockup con dati demo inventati: aziende, voci e prezzi non sono reali. Le stime non sostituiscono il parere di un tecnico o di un legale.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var CHF = function(n){ return "CHF " + n.toLocaleString("de-CH").replace(/,/g,"'"); };
+
+/* ---------- dati demo (inventati) ---------- */
+var firms = [
+  { id:"edilcasa", name:"EdilCasa Ticino Sagl", short:"EdilCasa", meta:"Impresa edile · preventivo n. 1042 · validità 30 giorni",
+    score:86, scoreLabel:"Completo ed equilibrato",
+    scoreWhy:"Tutte le voci presenti e descritte. Manca solo la marca delle piastrelle e il prezzo unitario delle varianti.",
+    risks:[
+      {sev:"md", text:"Marca e formato delle piastrelle non specificati: il prezzo può cambiare a scelta fatta."},
+      {sev:"md", text:"Varianti in corso d'opera senza prezzo unitario concordato."},
+      {sev:"lo", text:"Garanzia 2 anni su opere e impianti, pagamenti a stato avanzamento: condizioni corrette."}
+    ]},
+  { id:"ristruttura", name:"RistrutturaPro SA", short:"RistrutturaPro", meta:"Ristrutturazioni · preventivo n. 87 · validità non indicata",
+    score:58, scoreLabel:"Basso perché incompleto",
+    scoreWhy:"Mancano elettrico, impermeabilizzazione e smaltimento. Tempi vaghi e anticipo del 50% richiesto.",
+    risks:[
+      {sev:"hi", text:"Impianto elettrico assente: senza, il bagno non è a norma e serve un altro artigiano."},
+      {sev:"hi", text:"Impermeabilizzazione doccia assente: rischio infiltrazioni e danni a chi sta sotto."},
+      {sev:"hi", text:"Smaltimento macerie escluso, da pagare a parte senza stima."},
+      {sev:"md", text:"Anticipo del 50% alla firma e tempi indicati come «circa 3 settimane», senza penali."}
+    ]},
+  { id:"bagnoco", name:"Bagno&Co Studio", short:"Bagno&Co", meta:"Studio bagni chiavi in mano · preventivo n. 2210 · validità 15 giorni",
+    score:93, scoreLabel:"Il più dettagliato, il più caro",
+    scoreWhy:"Voci descritte una per una, marche indicate, referente unico. Premio del 27% su EdilCasa, concentrato su finiture.",
+    risks:[
+      {sev:"md", text:"Sanitari e piastrelle premium senza alternative più economiche proposte."},
+      {sev:"md", text:"Nessuna penale per ritardo di consegna, nonostante il prezzo premium."},
+      {sev:"lo", text:"Validità breve (15 giorni): pressione a decidere in fretta, chiedi un'estensione."}
+    ]}
+];
+var rows = [
+  {voce:"Demolizione e rimozione", sub:"Bagno esistente, 6 m²", vals:[1850,1200,2400],
+   flags:[null,{t:"−35% vs mediana: escluse le macerie?",c:"flag-high"},{t:"+30% vs mediana",c:"flag-high"}]},
+  {voce:"Impianto idraulico", sub:"Carichi, scarichi, doccia e WC", vals:[4200,3800,5100], flags:[null,null,null]},
+  {voce:"Impianto elettrico", sub:"Punti luce, prese, ventilazione", vals:[1650,null,2100],
+   flags:[null,{t:"Voce mancante",c:"flag-miss"},null]},
+  {voce:"Impermeabilizzazione", sub:"Doccia e zone umide", vals:[980,null,1350],
+   flags:[null,{t:"Voce mancante",c:"flag-miss"},null]},
+  {voce:"Piastrelle: fornitura e posa", sub:"Circa 28 m² pareti e pavimento", vals:[6400,5100,8400],
+   flags:[null,{t:"Formato e marca non indicati",c:"flag-high"},{t:"+31% vs EdilCasa",c:"flag-high"}]},
+  {voce:"Sanitari e rubinetteria", sub:"WC, lavabo, doccia, miscelatori", vals:[4600,3700,6300],
+   flags:[null,null,{t:"Linea premium, alternative assenti",c:"flag-high"}]},
+  {voce:"Opere murarie e manodopera", sub:"Massetto, rasature, finiture", vals:[5200,6100,5900],
+   flags:[null,{t:"La più alta, senza dettaglio ore",c:"flag-high"},null]},
+  {voce:"Smaltimento macerie", sub:"Trasporto e tasse di discarica", vals:[750,null,900],
+   flags:[null,{t:"Escluso dal preventivo",c:"flag-miss"},null]}
+];
+var IVA = 0.081;
+function subtotal(i){ return rows.reduce(function(s,r){ return s + (r.vals[i]||0); },0); }
+function total(i){ return Math.round(subtotal(i)*(1+IVA)); }
+var missingMedian = [0, 1650+980+750, 0];
+function adjusted(i){ return Math.round((subtotal(i)+missingMedian[i])*(1+IVA)); }
+
+var questions = [
+  {q:"Potete integrare per iscritto impianto elettrico, impermeabilizzazione e smaltimento, con prezzo chiuso per voce?",
+   why:"Senza queste tre voci il totale non è confrontabile e i costi arrivano a sorpresa.", to:"RistrutturaPro", on:true},
+  {q:"I tempi di inizio e fine lavori possono diventare date certe, con una penale per ritardo?",
+   why:"«Circa 3 settimane» senza penali significa che il ritardo lo paghi tu, in disagio.", to:"RistrutturaPro", on:true},
+  {q:"L'anticipo può scendere al 20% con pagamenti a stato avanzamento verificabile?",
+   why:"Il 50% alla firma ti lascia senza leva se i lavori rallentano.", to:"RistrutturaPro", on:true},
+  {q:"Quali marca, formato e prezzo al m² delle piastrelle sono inclusi nel prezzo?",
+   why:"È la voce dove il prezzo cambia di più tra una scelta e l'altra.", to:"EdilCasa", on:true},
+  {q:"Possiamo fissare ora i prezzi unitari per le varianti più probabili?",
+   why:"Le varianti decise a cantiere aperto costano sempre di più.", to:"EdilCasa", on:false},
+  {q:"Esiste un'alternativa di sanitari e piastrelle di fascia media, e quanto si risparmia?",
+   why:"Il premio è concentrato sulle finiture: qui c'è il margine di trattativa.", to:"Bagno&Co", on:true},
+  {q:"A fronte del prezzo premium, inserite una penale per ritardo e l'estensione della validità a 30 giorni?",
+   why:"Chi chiede di più deve dare più garanzie, non meno tempo per decidere.", to:"Bagno&Co", on:false},
+  {q:"La garanzia copre anche impermeabilizzazione e impianto idraulico, e per quanti anni?",
+   why:"I danni da infiltrazione emergono dopo mesi: la copertura va scritta prima.", to:"Tutte", on:true}
+];
+
+/* ---------- toast ---------- */
+var toastEl = document.getElementById("toast"), toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg; toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
+}
+
+/* ---------- stepper ---------- */
+var current = 1, visited = {1:true};
+var stepBtns = Array.prototype.slice.call(document.querySelectorAll(".stepper button"));
+var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+function goTo(n){
+  current = n; visited[n] = true;
+  panels.forEach(function(p){ p.classList.toggle("active", +p.dataset.panel === n); });
+  stepBtns.forEach(function(b){
+    var s = +b.dataset.step;
+    if (s === n) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current");
+    b.classList.toggle("done", !!visited[s] && s !== n);
+  });
+  document.getElementById("progressBar").style.width = (n*20) + "%";
+  document.getElementById("flusso").scrollIntoView({behavior:"smooth", block:"start"});
+}
+stepBtns.forEach(function(b){ b.addEventListener("click", function(){ goTo(+b.dataset.step); }); });
+Array.prototype.forEach.call(document.querySelectorAll("[data-next]"), function(b){
+  b.addEventListener("click", function(){ goTo(+b.dataset.next); });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function(a){
+  a.addEventListener("click", function(){ goTo(+a.dataset.goto); });
+});
+
+/* ---------- step 2: budget + upload simulato + schede ---------- */
+var budget = document.getElementById("budget"), budgetOut = document.getElementById("budgetOut");
+budget.addEventListener("input", function(){ budgetOut.textContent = CHF(+budget.value); });
+document.getElementById("fakeUpload").addEventListener("click", function(){
+  toast("Caricamento simulato: nel mockup i tre preventivi demo sono già pronti qui sotto.");
+});
+document.getElementById("workType").addEventListener("change", function(){
+  toast("Demo: i dati restano quelli della ristrutturazione bagno.");
+});
+
+document.getElementById("quoteCards").innerHTML = firms.map(function(f,i){
+  var missing = rows.filter(function(r){ return r.vals[i] === null; }).length;
+  var lines = rows.slice(0,4).map(function(r){
+    return "<li><span>"+r.voce+"</span>" +
+      (r.vals[i]===null ? "<span class='miss'>mancante</span>"
+                        : "<span class='mono'>"+CHF(r.vals[i])+"</span>") + "</li>";
+  }).join("");
+  return "<article class='quote'><div class='who'>"+f.name+"</div><div class='meta'>"+f.meta+" · dati demo inventati</div>" +
+    "<div class='total mono'>"+CHF(total(i))+" <small>IVA inclusa</small></div>" +
+    "<ul>"+lines+"<li><span>Voci mancanti in totale</span><span class='"+(missing?"miss":"")+"'>"+missing+"</span></li></ul></article>";
+}).join("");
+
+/* ---------- step 3: punteggi + tabella ---------- */
+document.getElementById("scoreCards").innerHTML = firms.map(function(f){
+  var cls = f.score >= 85 ? "good" : (f.score >= 65 ? "mid" : "bad");
+  return "<article class='score'><div class='who'>"+f.short+" — chiarezza e completezza</div>" +
+    "<div class='big'>"+f.score+"<small>/100 · "+f.scoreLabel+"</small></div>" +
+    "<div class='bar'><i class='"+cls+"' style='width:"+f.score+"%'></i></div>" +
+    "<p>"+f.scoreWhy+"</p></article>";
+}).join("");
+
+var cmp = "<div class='cmp-head' role='row'><span>Voce</span>" +
+  firms.map(function(f){ return "<span class='r'>"+f.short+"</span>"; }).join("") + "</div>";
+cmp += rows.map(function(r){
+  var cells = r.vals.map(function(v,i){
+    var flag = r.flags[i];
+    return "<span class='val mono' data-who='"+firms[i].short+"'>" +
+      (v===null ? "<span style='color:var(--red);font-weight:800'>—</span>" : CHF(v)) +
+      (flag ? "<span class='flag "+flag.c+"'>"+flag.t+"</span>" : "") + "</span>";
+  }).join("");
+  return "<div class='cmp-row' role='row'><span class='voce'>"+r.voce+"<small>"+r.sub+"</small></span>"+cells+"</div>";
+}).join("");
+cmp += "<div class='cmp-row' role='row'><span class='voce'>Subtotale<small>Prima dell'IVA</small></span>" +
+  firms.map(function(f,i){ return "<span class='val mono' data-who='"+f.short+"'>"+CHF(subtotal(i))+"</span>"; }).join("") + "</div>";
+cmp += "<div class='cmp-row' role='row'><span class='voce'>IVA 8,1%<small>Aliquota demo</small></span>" +
+  firms.map(function(f,i){ return "<span class='val mono' data-who='"+f.short+"'>"+CHF(total(i)-subtotal(i))+"</span>"; }).join("") + "</div>";
+cmp += "<div class='cmp-row total-row' role='row'><span class='voce'>Totale dichiarato<small>Ricalcolato voce per voce</small></span>" +
+  firms.map(function(f,i){ return "<span class='val mono' data-who='"+f.short+"'>"+CHF(total(i))+"</span>"; }).join("") + "</div>";
+cmp += "<div class='cmp-row adj-row' role='row'><span class='voce'>Totale aggiustato (stima)<small>Voci mancanti aggiunte a prezzi mediani</small></span>" +
+  firms.map(function(f,i){ return "<span class='val mono' data-who='"+f.short+"'>"+CHF(adjusted(i))+"</span>"; }).join("") + "</div>";
+document.getElementById("cmpTable").innerHTML = cmp;
+
+/* ---------- step 4: rischi + domande ---------- */
+var sevIcon = {
+  hi:"<span class='sev sev-hi'>Alto</span>", md:"<span class='sev sev-md'>Medio</span>", lo:"<span class='sev sev-lo'>Ok</span>"
+};
+document.getElementById("riskCards").innerHTML = firms.map(function(f){
+  return "<article class='risk'><h3>"+f.name+"</h3><ul>" +
+    f.risks.map(function(r){ return "<li>"+sevIcon[r.sev]+"<span>"+r.text+"</span></li>"; }).join("") +
+    "</ul></article>";
+}).join("");
+
+var qList = document.getElementById("questionList"), qCount = document.getElementById("qCount");
+function renderQuestions(){
+  qList.innerHTML = questions.map(function(item,i){
+    return "<label class='question'><input type='checkbox' data-q='"+i+"'"+(item.on?" checked":"")+">" +
+      "<span><span class='q'>"+item.q+"</span><span class='why'>"+item.why+"</span></span>" +
+      "<span class='to'>"+item.to+"</span></label>";
+  }).join("");
+  Array.prototype.forEach.call(qList.querySelectorAll("input"), function(cb){
+    cb.addEventListener("change", function(){
+      questions[+cb.dataset.q].on = cb.checked; updateQCount();
+    });
+  });
+  updateQCount();
+}
+function updateQCount(){
+  var n = questions.filter(function(q){ return q.on; }).length;
+  qCount.textContent = n + " di " + questions.length + " selezionate per il documento";
+}
+renderQuestions();
+
+/* ---------- step 5: documenti ---------- */
+function engineName(){
+  var r = document.querySelector("input[name='engine']:checked");
+  return r ? r.value : "Modalità demo senza chiave";
+}
+function docConfronto(){
+  var lines = [];
+  lines.push("# Confronto preventivi — Ristrutturazione bagno (dati demo inventati)");
+  lines.push("");
+  lines.push("Generato con PreventivoChiaro (mockup) · Motore AI scelto: " + engineName());
+  lines.push("Località: " + document.getElementById("place").value + " · Budget indicativo: " + CHF(+budget.value));
+  lines.push("");
+  lines.push("## Verdetto");
+  lines.push("RistrutturaPro è il più basso solo perché mancano elettrico, impermeabilizzazione e smaltimento: aggiustato sale a circa " + CHF(adjusted(1)) + ". EdilCasa (" + CHF(total(0)) + ") è il più equilibrato nel budget. Bagno&Co (" + CHF(total(2)) + ") è il più dettagliato, con un premio del 27% concentrato su piastrelle e sanitari.");
+  lines.push("");
+  lines.push("## Punteggi di chiarezza e completezza");
+  firms.forEach(function(f){ lines.push("- " + f.name + ": " + f.score + "/100 — " + f.scoreLabel + ". " + f.scoreWhy); });
+  lines.push("");
+  lines.push("## Confronto voce per voce (CHF, IVA esclusa)");
+  lines.push("");
+  lines.push("| Voce | " + firms.map(function(f){return f.short;}).join(" | ") + " |");
+  lines.push("|---|---:|---:|---:|");
+  rows.forEach(function(r){
+    lines.push("| " + r.voce + " | " + r.vals.map(function(v){ return v===null ? "MANCANTE" : v.toLocaleString("de-CH"); }).join(" | ") + " |");
+  });
+  lines.push("| Subtotale | " + firms.map(function(f,i){return subtotal(i).toLocaleString("de-CH");}).join(" | ") + " |");
+  lines.push("| **Totale IVA 8,1% inclusa** | " + firms.map(function(f,i){return "**"+total(i).toLocaleString("de-CH")+"**";}).join(" | ") + " |");
+  lines.push("| Totale aggiustato (stima) | " + firms.map(function(f,i){return adjusted(i).toLocaleString("de-CH");}).join(" | ") + " |");
+  lines.push("");
+  lines.push("Nota: il totale aggiustato aggiunge le voci mancanti ai prezzi mediani degli altri preventivi. È una stima per confrontare a parità di contenuto, non un prezzo garantito.");
+  return lines.join("\n");
+}
+function docDomande(){
+  var sel = questions.filter(function(q){ return q.on; });
+  var lines = ["# Domande per l'artigiano — Ristrutturazione bagno (dati demo inventati)", ""];
+  if (!sel.length){
+    lines.push("Nessuna domanda selezionata: torna al passo 4 e seleziona quelle che vuoi porre.");
+    return lines.join("\n");
+  }
+  ["RistrutturaPro","EdilCasa","Bagno&Co","Tutte"].forEach(function(to){
+    var group = sel.filter(function(q){ return q.to === to; });
+    if (!group.length) return;
+    lines.push("## " + (to === "Tutte" ? "Da chiedere a tutte le imprese" : "Per " + to));
+    group.forEach(function(q,i){
+      lines.push((i+1) + ". " + q.q);
+      lines.push("   Perché: " + q.why);
+    });
+    lines.push("");
+  });
+  lines.push("Consiglio: chiedi le risposte per iscritto e fai aggiornare il preventivo prima di firmare.");
+  return lines.join("\n");
+}
+function docNegoziazione(){
+  return [
+    "# Piano di negoziazione — Ristrutturazione bagno (dati demo inventati)",
+    "",
+    "## Le leve, in ordine di forza",
+    "1. **Completezza prima del prezzo (RistrutturaPro):** il totale di " + CHF(total(1)) + " esclude elettrico, impermeabilizzazione e smaltimento. Chiedi le integrazioni a prezzo chiuso: il confronto vero parte da circa " + CHF(adjusted(1)) + ".",
+    "2. **Finiture (Bagno&Co):** piastrelle e sanitari costano circa CHF 3'700 in più che da EdilCasa. Chiedi l'alternativa di fascia media o uno sconto equivalente, più penale per ritardo.",
+    "3. **Condizioni (tutte):** anticipo massimo 20%, pagamenti a stato avanzamento, date certe con penali, garanzia scritta su impermeabilizzazione e idraulica.",
+    "4. **Varianti (EdilCasa):** fissa ora i prezzi unitari delle varianti probabili e marca/formato delle piastrelle inclusi.",
+    "",
+    "## Messaggio pronto — RistrutturaPro",
+    document.getElementById("negMsg").textContent.trim(),
+    "",
+    "## Messaggio pronto — Bagno&Co",
+    "Buongiorno, il vostro preventivo è il più dettagliato e lo apprezzo. Il totale supera però il mio budget: la differenza rispetto alle altre offerte è concentrata su piastrelle e sanitari. Potete propormi un'alternativa di fascia media con il risparmio indicato voce per voce? Se riusciamo ad avvicinarci a CHF 30'000 con penale per ritardo e validità estesa a 30 giorni, sono pronto a decidere.",
+    "",
+    "## Messaggio pronto — EdilCasa",
+    "Buongiorno, il vostro preventivo è al momento il più equilibrato. Per chiudere avrei bisogno di due conferme per iscritto: marca, formato e prezzo al m² delle piastrelle inclusi, e i prezzi unitari per le varianti più probabili. Con queste risposte posso firmare senza sorprese in cantiere.",
+    "",
+    "Nota: prezzi e aziende sono dati demo inventati. Le stime non sostituiscono il parere di un tecnico."
+  ].join("\n");
+}
+var docs = {
+  confronto:{file:"preventivochiaro-confronto.md", make:docConfronto},
+  domande:{file:"preventivochiaro-domande.md", make:docDomande},
+  negoziazione:{file:"preventivochiaro-negoziazione.md", make:docNegoziazione}
+};
+Array.prototype.forEach.call(document.querySelectorAll("[data-download]"), function(b){
+  b.addEventListener("click", function(){
+    var d = docs[b.dataset.download];
+    var blob = new Blob([d.make()], {type:"text/markdown;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = d.file;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    toast("Documento scaricato: " + d.file);
+  });
+});
+var preview = document.getElementById("docPreview"), previewText = document.getElementById("docPreviewText");
+Array.prototype.forEach.call(document.querySelectorAll("[data-preview]"), function(b){
+  b.addEventListener("click", function(){
+    previewText.textContent = docs[b.dataset.preview].make();
+    preview.classList.add("open");
+    preview.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+});
+document.getElementById("copyMsg").addEventListener("click", function(){
+  var text = document.getElementById("negMsg").textContent.trim();
+  function done(){ toast("Messaggio copiato: incollalo in email o WhatsApp."); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ toast("Copia non riuscita: seleziona il testo manualmente."); });
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ toast("Copia non riuscita: seleziona il testo manualmente."); }
+    ta.remove();
+  }
+});
+})();
+</script>
+</body>
+</html>

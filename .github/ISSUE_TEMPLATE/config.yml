@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: FAQ
+    url: https://github.com/Fedebose89/preventivochiaro/blob/main/docs/FAQ.md
+    about: Check the FAQ before opening an issue.

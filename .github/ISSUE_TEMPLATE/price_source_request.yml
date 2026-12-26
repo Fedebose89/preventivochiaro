@@ -1,0 +1,36 @@
+name: Price source / connector request
+description: Propose a legal, verifiable price source (price list, regional/cantonal price book, catalogue, dataset)
+title: "[price-source] "
+labels: ["connector", "price-source"]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Source name and URL
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Access method
+      options:
+        - Official API
+        - Public dataset / open data
+        - Published price book (PDF/CSV)
+        - Manufacturer catalogue
+        - User-supplied file only
+        - Other (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: Terms of use and licence
+      description: Link to the source terms. Does automated access / reuse comply? Any rate limits, attribution or redistribution rules? Scraping against the terms is not accepted.
+    validations:
+      required: true
+  - type: textarea
+    id: coverage
+    attributes:
+      label: Coverage
+      description: Country/region, trades covered, unit prices available, update frequency, VAT included or excluded?

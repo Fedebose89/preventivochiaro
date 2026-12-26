@@ -1,0 +1,139 @@
+{
+  "demo": true,
+  "note": "Invented demo data. Company, prices and clauses are fictional and labelled demo.",
+  "job": {
+    "type": "bathroom_renovation",
+    "surface_m2": 6,
+    "region": "IT-Lombardia (demo)",
+    "currency": "EUR"
+  },
+  "company_as_written": "Bagni Demo Tre S.a.s. (azienda inventata)",
+  "quote_date": "2026-12-15",
+  "validity_date": "2027-02-15",
+  "vat": {
+    "mode": "excluded",
+    "rate_percent": 10
+  },
+  "lines": [
+    {
+      "description": "Demolizione e smaltimento certificato",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 1150,
+      "total": 1150,
+      "category": "demolition",
+      "brand_model": null,
+      "raw_text": "Demolizione e smaltimento certificato",
+      "confidence": "high"
+    },
+    {
+      "description": "Idraulica: scarichi, adduzioni, collaudo",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 1380,
+      "total": 1380,
+      "category": "plumbing",
+      "brand_model": null,
+      "raw_text": "Idraulica: scarichi, adduzioni, collaudo",
+      "confidence": "high"
+    },
+    {
+      "description": "Elettrico: adeguamento punti e differenziale",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 690,
+      "total": 690,
+      "category": "electrical",
+      "brand_model": null,
+      "raw_text": "Elettrico: adeguamento punti e differenziale",
+      "confidence": "high"
+    },
+    {
+      "description": "Impermeabilizzazione e massetto",
+      "quantity": 6,
+      "unit": "m2",
+      "unit_price": 55,
+      "total": 330,
+      "category": "tiling",
+      "brand_model": null,
+      "raw_text": "Impermeabilizzazione e massetto",
+      "confidence": "high"
+    },
+    {
+      "description": "Posa rivestimenti",
+      "quantity": 22,
+      "unit": "m2",
+      "unit_price": 52,
+      "total": 1144,
+      "category": "tiling",
+      "brand_model": null,
+      "raw_text": "Posa rivestimenti",
+      "confidence": "high"
+    },
+    {
+      "description": "Fornitura piastrelle (allowance)",
+      "quantity": 22,
+      "unit": "m2",
+      "unit_price": 35,
+      "total": 770,
+      "category": "tiling",
+      "brand_model": null,
+      "raw_text": "Fornitura piastrelle fino a €35/mq, differenza a consuntivo",
+      "confidence": "high"
+    },
+    {
+      "description": "Sanitari sospesi, miscelatori, piatto doccia",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 1750,
+      "total": 1750,
+      "category": "fixtures",
+      "brand_model": "DemoSanit Serie B",
+      "raw_text": "Sanitari sospesi, miscelatori, piatto doccia",
+      "confidence": "high"
+    },
+    {
+      "description": "Box doccia su misura",
+      "quantity": 1,
+      "unit": "pz",
+      "unit_price": 1250,
+      "total": 1250,
+      "category": "fixtures",
+      "brand_model": "DemoGlass su misura",
+      "raw_text": "Box doccia su misura",
+      "confidence": "high"
+    },
+    {
+      "description": "Tinteggiatura e siliconature finali",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 460,
+      "total": 460,
+      "category": "painting",
+      "brand_model": null,
+      "raw_text": "Tinteggiatura e siliconature finali",
+      "confidence": "high"
+    },
+    {
+      "description": "Pratica e comunicazioni (se necessarie)",
+      "quantity": 1,
+      "unit": "forfait",
+      "unit_price": 250,
+      "total": 250,
+      "category": "permits",
+      "brand_model": null,
+      "raw_text": "Pratica e comunicazioni (se necessarie)",
+      "confidence": "high"
+    }
+  ],
+  "terms": {
+    "payment_schedule": "20% acconto, 50% a impianti completati, 30% a fine lavori",
+    "timeline": "Durata 12-18 giorni lavorativi, penali da concordare",
+    "warranty": "36 mesi manodopera, 10 anni impermeabilizzazione",
+    "exclusions": [
+      "Eventuali opere strutturali non prevedibili"
+    ],
+    "variations_clause": "Extra solo con ordine scritto firmato prima dell'esecuzione"
+  },
+  "stated_total_excl_vat": 9174
+}
